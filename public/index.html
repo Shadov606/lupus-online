@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#176d9a" />
+  <title>Lupus — Notte nel Villaggio</title>
+  <link rel="stylesheet" href="/style.css?v=25" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <img class="game-logo" src="/assets/lupus-in-fabula-logo.png" alt="Lupus in Fabula — Nel buio, ogni volto mente" />
+      <div class="room-controls"><div id="roomBadge" class="room-badge hidden"></div><button id="exitBtn" class="exit-btn hidden" type="button">Exit</button></div>
+    </header>
+
+    <section id="homeView" class="panel hero">
+      <img class="hero-logo" src="/assets/lupus-in-fabula-logo.png" alt="Lupus in Fabula — Nel buio, ogni volto mente" />
+      <p>Crea una stanza privata oppure entra con il codice di un amico.</p>
+
+      <input id="nickname" maxlength="20" placeholder="Il tuo nickname" autocomplete="off" />
+
+      <div class="create-box">
+        <div class="config-heading"><div><div class="section-title">Crea la tua partita</div><div class="role-picker-title">Scegli il mazzo</div></div><button id="roleInfoBtn" class="info-btn" type="button">? Istruzioni ruoli</button></div>
+        <p class="role-picker-hint">Scorri le carte e configura i ruoli da usare.</p>
+
+        <div id="roleCarousel" class="role-carousel" aria-label="Selezione dei ruoli">
+          <button id="roleCarouselPrev" class="carousel-arrow carousel-arrow-prev" type="button" aria-label="Ruolo precedente">‹</button>
+          <div class="role-carousel-viewport" tabindex="0">
+            <div id="roleCarouselTrack" class="role-carousel-track">
+              <article class="role-picker-card role-picker-card-wolf" data-role-name="Lupo Mannaro">
+                <div class="picker-card-image"><img src="/assets/role-wolf.png" alt="Carta Lupo Mannaro"></div>
+                <div class="picker-card-copy"><span>BRANCO</span><h3>Lupo Mannaro</h3><p>Di notte sceglie chi attaccare.</p></div>
+                <label class="quantity-picker" for="wolfCount"><span>Quantità</span><select id="wolfCount">
+                  <option value="0">0 Lupi normali</option><option value="1" selected>1 Lupo</option><option value="2">2 Lupi</option><option value="3">3 Lupi</option><option value="4">4 Lupi</option><option value="5">5 Lupi</option>
+                </select></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-alphaWolf" data-role-name="Lupo Alfa">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-alpha-wolf.png" alt="Carta Lupo Alfa"></div>
+                <div class="picker-card-copy"><span>DOMINIO</span><h3>Lupo Alfa</h3><p>Un Lupo extra: una volta rende lo sbranamento inarrestabile.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useAlphaWolf"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-loneWolf" data-role-name="Lupo Solitario">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-lone-wolf.png" alt="Carta Lupo Solitario"></div>
+                <div class="picker-card-copy"><span>OMBRA</span><h3>Lupo Solitario</h3><p>Un Lupo extra segreto che può cambiare la vittima una volta.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useLoneWolf"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-villager" data-role-name="Contadino">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-villager.png" alt="Carta Contadino"></div>
+                <div class="picker-card-copy"><span>VILLAGGIO</span><h3>Contadino</h3><p>Osserva, discute e vota durante il giorno.</p></div>
+                <label class="quantity-picker" for="villagerCount"><span>Quantità</span><select id="villagerCount">
+                  <option value="0">0 Contadini</option><option value="1">1 Contadino</option><option value="2" selected>2 Contadini</option><option value="3">3 Contadini</option><option value="4">4 Contadini</option><option value="5">5 Contadini</option><option value="6">6 Contadini</option><option value="7">7 Contadini</option><option value="8">8 Contadini</option><option value="9">9 Contadini</option><option value="10">10 Contadini</option><option value="11">11 Contadini</option><option value="12">12 Contadini</option>
+                </select></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-seer" data-role-name="Veggente">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-seer.png" alt="Carta Veggente"></div>
+                <div class="picker-card-copy"><span>VISIONE</span><h3>Veggente</h3><p>Scopre se un giocatore è un Lupo.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useSeer" checked><span><b>Ruolo attivo</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-guard" data-role-name="Guardia">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-guard.png" alt="Carta Guardia"></div>
+                <div class="picker-card-copy"><span>PROTEZIONE</span><h3>Guardia</h3><p>Protegge una casa durante la notte.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useGuard" checked><span><b>Ruolo attivo</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-medium" data-role-name="Medium">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-medium.png" alt="Carta Medium"></div>
+                <div class="picker-card-copy"><span>ALDILÀ</span><h3>Medium</h3><p>Scopre il ruolo di un giocatore morto.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useMedium" checked><span><b>Ruolo attivo</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-jester" data-role-name="Giullare">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-jester.png" alt="Carta Giullare"></div>
+                <div class="picker-card-copy"><span>INGANNO</span><h3>Giullare</h3><p>Vince se viene eliminato dal villaggio.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useJester" checked><span><b>Ruolo attivo</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-mythomaniac" data-role-name="Mitomane">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-mythomaniac.png" alt="Carta Mitomane"></div>
+                <div class="picker-card-copy"><span>IMITAZIONE</span><h3>Mitomane</h3><p>Sceglie alla cieca un giocatore e ne copia qualsiasi ruolo.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useMythomaniac"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-baron" data-role-name="Baron Samedi">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-baron.png" alt="Carta Baron Samedi"></div>
+                <div class="picker-card-copy"><span>RITORNO</span><h3>Baron Samedi</h3><p>Una volta riporta in vita un morto, anche da Fantasma.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useBaron"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-archivist" data-role-name="Archivista">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-archivist.png" alt="Carta Archivista"></div>
+                <div class="picker-card-copy"><span>VERDETTO</span><h3>Archivista</h3><p>Confronta due giocatori e scopre se hanno la stessa fazione.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useArchivist"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-judge" data-role-name="Giudice">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-judge.png" alt="Carta Giudice"></div>
+                <div class="picker-card-copy"><span>SENTENZA</span><h3>Giudice</h3><p>Una volta annulla un verdetto e fa ripetere il voto.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useJudge"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-mask" data-role-name="Maschera">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-mask.png" alt="Carta Maschera"></div>
+                <div class="picker-card-copy"><span>OSSESSIONE</span><h3>Maschera</h3><p>Sceglie un obiettivo e vince se viene eliminato dal voto.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useMask"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-cursed" data-role-name="Maledetto">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-cursed.png" alt="Carta Maledetto"></div>
+                <div class="picker-card-copy"><span>CONTAGIO</span><h3>Maledetto</h3><p>Sopravvive al primo morso e diventa Lupo la notte seguente.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useCursed"><span><b>Ruolo disattivato</b><i></i></span></label>
+              </article>
+
+              <article class="role-picker-card role-picker-card-lover" data-role-name="Innamorati">
+                <div class="picker-card-image"><img loading="lazy" src="/assets/role-lovers.png" alt="Carta Innamorati"></div>
+                <div class="picker-card-copy"><span>LEGAME</span><h3>Innamorati</h3><p>Due giocatori distinti con chat privata scelgono insieme dove dormire.</p></div>
+                <label class="role-enable-control"><input type="checkbox" id="useLovers" checked><span><b>2 ruoli attivi</b><i></i></span></label>
+              </article>
+            </div>
+          </div>
+          <button id="roleCarouselNext" class="carousel-arrow carousel-arrow-next" type="button" aria-label="Ruolo successivo">›</button>
+        </div>
+        <div class="carousel-footer"><div id="roleCarouselDots" class="carousel-dots" aria-label="Posizione nel carosello"></div><div id="roleCarouselPosition" class="carousel-position">1 / 15 · Lupo Mannaro</div></div>
+
+        <button id="createBtn" class="primary full-btn">Crea stanza</button>
+      </div>
+
+      <div class="join-divider"><span>oppure</span></div>
+      <div class="join-row">
+        <input id="roomCode" maxlength="5" placeholder="CODICE" autocomplete="off" />
+        <button id="joinBtn">Entra</button>
+      </div>
+      <div id="homeError" class="error"></div>
+    </section>
+
+    <section id="gameView" class="hidden">
+      <div class="game-layout">
+        <aside class="panel alive-panel">
+          <div class="players-heading"><div class="section-title">Giocatori</div><button id="closePlayersBtn" class="close-players-btn" type="button" aria-label="Chiudi giocatori">×</button></div>
+          <div id="playersList" class="players"></div>
+        </aside>
+        <div class="game-main">
+          <div id="statusCard" class="panel status-card"></div>
+          <div id="roleCard" class="panel role-card"></div>
+          <div id="actionCard" class="panel"></div>
+        </div>
+        <aside class="panel chat-panel">
+          <div class="chat-heading"><div><div class="section-title">Chat</div><b id="chatChannelLabel">Villaggio</b></div><div class="chat-heading-actions"><span class="live-dot"></span><button id="closeChatBtn" class="close-chat-btn" type="button" aria-label="Chiudi chat">×</button></div></div>
+          <div id="chatTabs" class="chat-tabs hidden" role="tablist" aria-label="Canale chat">
+            <button id="generalChatTab" class="chat-tab active" type="button" role="tab" aria-selected="true">Generale</button>
+            <button id="privateChatTab" class="chat-tab" type="button" role="tab" aria-selected="false">Privata</button>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <div class="chat-compose">
+            <input id="chatInput" maxlength="300" placeholder="Scrivi un messaggio…" autocomplete="off" />
+            <button id="sendChatBtn" type="button">Invia</button>
+          </div>
+        </aside>
+      </div>
+      <button id="openPlayersBtn" class="open-players-btn" type="button" aria-label="Apri giocatori"><span>👥</span><b>Giocatori</b></button>
+      <button id="openChatBtn" class="open-chat-btn" type="button" aria-label="Apri chat"><span>💬</span><b>Chat</b></button>
+    </section>
+  </main>
+
+  <div id="resolutionOverlay" class="resolution-overlay hidden" role="dialog" aria-modal="true"></div>
+  <div id="roleInfoModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="roleInfoTitle">
+    <div class="instruction-sheet">
+      <button id="closeRoleInfo" class="modal-close" aria-label="Chiudi">×</button>
+      <div class="eyebrow">GUIDA RAPIDA</div>
+      <h2 id="roleInfoTitle">Carte istruzioni</h2>
+      <div id="roleInfoCards" class="instruction-grid"></div>
+    </div>
+  </div>
+  <div id="messageModal" class="modal-backdrop hidden" role="alertdialog" aria-modal="true">
+    <div class="message-dialog"><div class="message-icon">!</div><h2 id="messageTitle"></h2><p id="messageText"></p><button id="closeMessage" class="primary full-btn">Ho capito</button></div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <div id="gameNotice" class="game-notice hidden"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js?v=24"></script>
+</body>
+</html>
